@@ -22,7 +22,7 @@
       <module name="canditature" options="-parameters" />
       <module name="eureka" options="-parameters" />
       <module name="gateway" options="-parameters" />
-      <module name="job" options="" />
+      <module name="job" options="-parameters" />
       <module name="meeting" options="-parameters" />
       <module name="notification" options="-parameters" />
     </option>

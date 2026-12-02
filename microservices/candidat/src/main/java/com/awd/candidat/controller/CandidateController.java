@@ -24,7 +24,8 @@ import java.util.List;
 public class CandidateController {
 
     private final CandidateService candidateService;
-
+    @org.springframework.beans.factory.annotation.Value("${server.port}")
+    private String port;
     public CandidateController(CandidateService candidateService) {
         this.candidateService = candidateService;
     }
@@ -41,10 +42,10 @@ public class CandidateController {
     @ApiResponse(responseCode = "200", description = "Candidate found")
     @ApiResponse(responseCode = "404", description = "Candidate not found",
             content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
-    public CandidateResponse findById(@Parameter(description = "Candidate id", example = "1") @PathVariable Long id) {
+    public CandidateResponse findById(@PathVariable Long id) {
+        System.out.println(">>> Candidat appelé sur le port " + port);
         return candidateService.findById(id);
     }
-
     @PostMapping
     @Operation(summary = "Create a candidate", description = "The address is optional and is created together with the candidate.")
     @ApiResponse(responseCode = "201", description = "Candidate created")
