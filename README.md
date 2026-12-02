@@ -54,8 +54,26 @@ Le même candidat postule une deuxième fois au même job : la candidature est r
 Lancement de deux instances de candidat : CandidatApplication (port 8081) et Candidat 8091.
  
 <img width="757" height="210" alt="Deux instances candidat" src="https://github.com/user-attachments/assets/97c4c651-f888-4e47-8000-ea25bd26fd06" />
+### Round robin
+ 
+Les appels Feign vers CANDIDAT sont répartis à tour de rôle : une partie des requêtes arrive sur l'instance 8081…
+ 
+<img width="1026" height="473" alt="Round robin 8081" src="https://github.com/user-attachments/assets/d0d71acd-02b3-4c14-a5bb-d75e530f2976" />
+…et l'autre partie arrive sur l'instance 8091.
+ 
+<img width="1071" height="432" alt="Round robin 8091" src="https://github.com/user-attachments/assets/26f5801a-5778-4644-88b6-86a7075d871d" />
+### ErrorDecoder personnalisé
+ 
+Un candidat inexistant est demandé : l'ErrorDecoder transforme l'erreur 404 distante en exception métier et renvoie un message clair.
+ 
+<img width="1547" height="185" alt="ErrorDecoder" src="https://github.com/user-attachments/assets/a4eaa480-ad43-4e57-981e-ab6c0fc4f493" />
+### Resilience4j : fallback
+ 
+Le microservice job est arrêté : le fallback Resilience4j prend le relais et renvoie une réponse 503 avec un message clair.
+ 
+<img width="1652" height="157" alt="Fallback" src="https://github.com/user-attachments/assets/b130fcdf-e0b9-4965-87b5-86e0d1cc2a1a" />
 ---
-
+ 
 ## Lancement
  
 1. MySQL (port 3307) avec la base `job_db`
